@@ -1,0 +1,1630 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Тренажер NVC для менеджеров</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --text: #18212f;
+      --muted: #667085;
+      --line: #d9e2f0;
+      --accent: #4c6fff;
+      --accent-2: #edf1ff;
+      --success: #16794a;
+      --success-bg: #eaf8f0;
+      --warning: #9a6700;
+      --warning-bg: #fff5df;
+      --danger: #b42318;
+      --danger-bg: #fef0f0;
+      --shadow: 0 14px 40px rgba(15, 23, 42, 0.08);
+      --radius: 22px;
+      --radius-sm: 14px;
+      --transition: 0.22s ease;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(180deg, #f7f9fc 0%, #eef3fb 100%);
+      color: var(--text);
+      font-family: Inter, Arial, sans-serif;
+    }
+
+    body {
+      padding: 28px;
+    }
+
+    .quiz-app {
+      max-width: 1080px;
+      margin: 0 auto;
+      background: rgba(255,255,255,0.72);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(217, 226, 240, 0.8);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 22px 28px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255,255,255,0.7);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #4c6fff, #8097ff);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 0.02em;
+      box-shadow: 0 10px 22px rgba(76,111,255,0.25);
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .brand-subtitle {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .topbar-stats {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .chip {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .content {
+      padding: 32px;
+      min-height: 740px;
+    }
+
+    .screen {
+      animation: fadeIn 0.28s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.04);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-2);
+      color: var(--accent);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    h1, h2, h3, p {
+      margin: 0;
+    }
+
+    .hero-title {
+      font-size: 36px;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+    }
+
+    .hero-subtitle {
+      font-size: 18px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 22px;
+      max-width: 700px;
+    }
+
+    .hero-list {
+      display: grid;
+      gap: 14px;
+      margin: 22px 0 28px;
+    }
+
+    .hero-list-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 15px 16px;
+    }
+
+    .hero-list-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      background: #eef3ff;
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      flex: 0 0 auto;
+      font-weight: 800;
+    }
+
+    .hero-list-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .hero-list-text {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .stats-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .stat-card {
+      background: linear-gradient(180deg, #ffffff 0%, #f7faff 100%);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 20px;
+    }
+
+    .stat-number {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      margin-bottom: 8px;
+    }
+
+    .stat-label {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .primary-btn,
+    .secondary-btn,
+    .ghost-btn {
+      border: none;
+      border-radius: 16px;
+      padding: 14px 20px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition), border-color var(--transition), opacity var(--transition);
+    }
+
+    .primary-btn {
+      background: linear-gradient(135deg, #4c6fff, #6784ff);
+      color: #fff;
+      box-shadow: 0 12px 24px rgba(76,111,255,0.24);
+    }
+
+    .primary-btn:hover { transform: translateY(-1px); }
+    .primary-btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.55;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .secondary-btn {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+
+    .secondary-btn:hover,
+    .ghost-btn:hover {
+      background: #f9fbff;
+      transform: translateY(-1px);
+    }
+
+    .ghost-btn {
+      background: transparent;
+      color: var(--muted);
+      border: 1px dashed var(--line);
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 24px;
+    }
+
+    .progress-shell {
+      margin-bottom: 22px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 12px;
+    }
+
+    .progress-label {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .progress-score {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .progress-track {
+      height: 10px;
+      background: #eaf0fb;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(135deg, #4c6fff, #87a0ff);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .case-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .case-header {
+      margin-bottom: 18px;
+    }
+
+    .case-title {
+      font-size: 28px;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .case-context {
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 15px;
+      margin-bottom: 16px;
+    }
+
+    .client-message,
+    .coach-note,
+    .feedback-card,
+    .result-section {
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+    }
+
+    .client-message {
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .client-message-label {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .client-message-text {
+      font-size: 16px;
+      line-height: 1.7;
+      white-space: pre-line;
+    }
+
+    .question-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0 0 10px;
+    }
+
+    .question-subtitle {
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .options-list,
+    .bad-good-grid,
+    .blocks-pool,
+    .selected-blocks,
+    .missing-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .option-btn,
+    .choice-card,
+    .block-btn,
+    .element-btn {
+      width: 100%;
+      text-align: left;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 16px;
+      padding: 16px 18px;
+      cursor: pointer;
+      transition: border-color var(--transition), background var(--transition), transform var(--transition), box-shadow var(--transition);
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .option-btn:hover,
+    .choice-card:hover,
+    .block-btn:hover,
+    .element-btn:hover {
+      border-color: #b8c7f4;
+      box-shadow: 0 10px 20px rgba(76,111,255,0.08);
+      transform: translateY(-1px);
+    }
+
+    .option-btn.selected,
+    .choice-card.selected,
+    .block-btn.selected,
+    .element-btn.selected {
+      border-color: var(--accent);
+      background: var(--accent-2);
+      box-shadow: 0 10px 20px rgba(76,111,255,0.1);
+    }
+
+    .option-index {
+      display: inline-grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: #f0f4ff;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 800;
+      margin-right: 10px;
+      vertical-align: top;
+    }
+
+    .side-panel {
+      display: grid;
+      gap: 18px;
+      position: sticky;
+      top: 18px;
+    }
+
+    .coach-note {
+      padding: 18px;
+    }
+
+    .coach-title {
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .coach-text {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .pill {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .feedback-card {
+      padding: 20px;
+      margin-top: 20px;
+    }
+
+    .feedback-card.good {
+      background: var(--success-bg);
+      border-color: rgba(22,121,74,0.18);
+    }
+
+    .feedback-card.partial {
+      background: var(--warning-bg);
+      border-color: rgba(154,103,0,0.18);
+    }
+
+    .feedback-card.bad {
+      background: var(--danger-bg);
+      border-color: rgba(180,35,24,0.18);
+    }
+
+    .feedback-status {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .feedback-card.good .feedback-status { color: var(--success); }
+    .feedback-card.partial .feedback-status { color: var(--warning); }
+    .feedback-card.bad .feedback-status { color: var(--danger); }
+
+    .feedback-title {
+      font-size: 21px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .feedback-text,
+    .feedback-nvc,
+    .feedback-improved {
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 14px;
+    }
+
+    .feedback-group {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(24,33,47,0.08);
+    }
+
+    .feedback-label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+
+    .result-layout {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 22px;
+    }
+
+    .result-score {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin: 18px 0 8px;
+    }
+
+    .result-points {
+      font-size: 56px;
+      line-height: 1;
+      font-weight: 800;
+      letter-spacing: -0.05em;
+    }
+
+    .result-total {
+      font-size: 18px;
+      color: var(--muted);
+    }
+
+    .result-summary {
+      font-size: 17px;
+      line-height: 1.65;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .result-section {
+      padding: 18px;
+      margin-top: 14px;
+      background: #fff;
+    }
+
+    .result-section-title {
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .result-section-text {
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    .result-tags {
+      display: grid;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .result-tag {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+
+    .result-tag-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: var(--accent-2);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 800;
+      flex: 0 0 auto;
+    }
+
+    .result-tag-text {
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text);
+    }
+
+    .case-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .hidden { display: none !important; }
+
+    .pair-grid {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .pair-card {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px 18px;
+      background: #fff;
+    }
+
+    .pair-card-title {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .builder-row {
+      display: grid;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .builder-caption {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .selected-blocks {
+      min-height: 74px;
+      border: 1px dashed #bfd0f5;
+      border-radius: 18px;
+      padding: 12px;
+      background: #f8fbff;
+      align-content: start;
+    }
+
+    .selected-block-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: #fff;
+      border: 1px solid var(--line);
+      margin: 0 8px 8px 0;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .remove-block {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 16px;
+      padding: 0;
+      line-height: 1;
+    }
+
+    .empty-hint {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+      padding: 10px;
+    }
+
+    .legend-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .legend-item {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--accent);
+      flex: 0 0 auto;
+    }
+
+    @media (max-width: 920px) {
+      body { padding: 12px; }
+      .content { padding: 18px; min-height: auto; }
+      .hero,
+      .case-layout,
+      .result-layout {
+        grid-template-columns: 1fr;
+      }
+      .side-panel { position: static; }
+      .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .topbar-stats { justify-content: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-app" id="quizApp">
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-mark">NVC</div>
+        <div>
+          <div class="brand-title">Тренажер: как отвечать клиенту конструктивно</div>
+          <div class="brand-subtitle">Практика для менеджеров по работе с клиентами с опытом до 1 года</div>
+        </div>
+      </div>
+      <div class="topbar-stats">
+        <div class="chip">5 рабочих кейсов</div>
+        <div class="chip">7–10 минут</div>
+        <div class="chip">HTML/CSS/JS · Tilda-ready</div>
+      </div>
+    </div>
+
+    <div class="content" id="content"></div>
+  </div>
+
+  <script>
+    const cases = [
+      {
+        id: 1,
+        type: 'single_choice',
+        skill: 'следующий_шаг',
+        weakness: 'нет конкретной договоренности',
+        title: 'Клиент недоволен задержкой',
+        context: 'Клиент ждет ответ уже второй день и пишет, что команда “пропала”. Важно не оправдываться и не обрывать контакт.',
+        clientMessage: '«Я уже второй день не могу получить ответ. Если команда не справляется, скажите прямо. Сейчас это выглядит так, будто вы просто игнорируете вопрос.»',
+        question: 'Какой ответ лучше всего поможет удержать контакт и перевести разговор в решение?',
+        subtitle: 'Выбери один вариант.',
+        coachTip: 'Сильный ответ здесь обычно делает три вещи: признает ситуацию, не спорит с эмоцией клиента и предлагает конкретный следующий шаг.',
+        pills: ['наблюдение', 'признание ситуации', 'следующий шаг'],
+        options: [
+          'Извините, были заняты. Скоро ответим.',
+          'Вижу, что ответ задержался, и понимаю ваше недовольство. Хочу быстро прояснить статус: до 16:00 отправлю обновление и варианты решения.',
+          'Мы никого не игнорируем. Вопрос оказался сложнее, чем ожидалось.',
+          'Ответим, когда будет информация.'
+        ],
+        correctIndex: 1,
+        scoreMap: { 0: 4, 1: 10, 2: 2, 3: 0 },
+        ratingMap: { 0: 'partial', 1: 'good', 2: 'bad', 3: 'bad' },
+        feedbackMap: {
+          0: {
+            title: 'Частично удачно',
+            text: 'В ответе есть попытка сгладить напряжение, но он слишком общий. Клиенту непонятно, что произойдет дальше и когда.',
+            nvc: 'Есть минимальное признание ситуации, но нет ясного следующего шага и договоренности.',
+            improved: 'Вижу, что ответ задержался, и понимаю ваше недовольство. До 16:00 пришлю статус по вопросу и конкретные варианты решения.'
+          },
+          1: {
+            title: 'Хороший выбор',
+            text: 'Ответ не уходит в оправдания, признает ситуацию и сразу предлагает понятный следующий шаг.',
+            nvc: 'Есть наблюдение без оценки, признание напряжения клиента и конкретная просьба/договоренность по сроку.',
+            improved: 'Вижу, что ответ задержался, и понимаю ваше недовольство. До 16:00 отправлю обновление и варианты решения.'
+          },
+          2: {
+            title: 'Неудачный выбор',
+            text: 'Ответ звучит защитно. Он спорит с восприятием клиента вместо того, чтобы помочь ему почувствовать, что его услышали.',
+            nvc: 'Нет признания ситуации клиента и нет движения к решению. Формулировка усиливает дистанцию.',
+            improved: 'Понимаю, почему это выглядит как игнорирование. Хочу сейчас прояснить статус и до 16:00 вернутьcя с конкретным обновлением.'
+          },
+          3: {
+            title: 'Неудачный выбор',
+            text: 'Такой ответ закрывает контакт. Он не снимает напряжение и не дает клиенту опоры.',
+            nvc: 'Нет признания эмоции, нет наблюдения, нет конкретной договоренности.',
+            improved: 'Вижу, что вам важно получить ясность по срокам. До 16:00 вернусь с обновлением и следующим шагом.'
+          }
+        }
+      },
+      {
+        id: 2,
+        type: 'bad_good_pair',
+        skill: 'тон_и_решение',
+        weakness: 'защитный тон',
+        title: 'Заказчик требует то, что не входит в текущий объем',
+        context: 'Клиент просит срочно добавить еще один блок правок “сегодня до вечера”, хотя это не было согласовано. Важно не обороняться и не обещать лишнего.',
+        clientMessage: '«Почему это нельзя просто быстро доделать? Вы же и так уже в проекте. Мне нужен этот блок сегодня, не вижу проблемы.»',
+        question: 'Сначала выбери самый неудачный ответ, а потом — лучший ответ для этой ситуации.',
+        subtitle: 'Здесь оценивается не только содержание, но и тон.',
+        coachTip: 'Нужно поставить границу без жесткости: назвать факт, показать намерение помочь и предложить реалистичный формат решения.',
+        pills: ['границы', 'сотрудничество', 'реалистичное решение'],
+        options: [
+          'Это не входит в объем работ. Мы не можем это делать.',
+          'Понимаю, что вам важно успеть сегодня. Этот блок не входил в текущий объем, поэтому предлагаю два варианта: либо оценим его отдельно и согласуем срок, либо определим, что можно перенести в приоритет прямо сейчас.',
+          'Хорошо, постараемся что-нибудь придумать.',
+          'Мы уже и так сделали больше, чем должны.'
+        ],
+        badIndex: 3,
+        goodIndex: 1,
+        scoreMap: {
+          perfect: 10,
+          partial: 6,
+          weak: 2,
+          fail: 0
+        },
+        labels: {
+          badPrompt: 'Выбери самый неудачный ответ',
+          goodPrompt: 'Теперь выбери лучший ответ'
+        },
+        feedbackText: {
+          perfect: {
+            rating: 'good',
+            title: 'Хороший выбор',
+            text: 'Ты точно отличил защитный ответ от конструктивного. Лучший вариант удерживает границу и при этом оставляет клиента в диалоге.',
+            nvc: 'Сильный ответ отделяет факт от оценки, признает интерес клиента и ведет к решению через варианты.',
+            improved: 'Понимаю, что срок для вас критичен. Этот блок не входил в согласованный объем, поэтому предлагаю выбрать: отдельно оценить его сегодня или быстро согласовать, что сдвигаем ради этого приоритета.'
+          },
+          partial: {
+            rating: 'partial',
+            title: 'Неплохо, но не до конца',
+            text: 'Один из выборов верный, но второй нет. Ты видишь часть логики NVC, но пока не всегда отличаешь конструктивную границу от жесткой обороны.',
+            nvc: 'Ключевая ошибка — путать “обозначить рамку” и “оттолкнуть клиента”.',
+            improved: 'Важно не просто сказать “это вне объема”, а показать, как можно двигаться дальше без обещаний, которые команда не вывезет.'
+          },
+          weak: {
+            rating: 'bad',
+            title: 'Слабый результат',
+            text: 'Выбранные ответы либо слишком жесткие, либо слишком расплывчатые. В одном случае контакт обрывается, в другом — менеджер обещает без опоры на реальность.',
+            nvc: 'Здесь не хватает сочетания двух вещей: уважения к потребности клиента и ясности в границах.',
+            improved: 'Сильный ответ звучит спокойно: признает важность задачи и предлагает прозрачный путь согласования.'
+          },
+          fail: {
+            rating: 'bad',
+            title: 'Неудачный выбор',
+            text: 'Выбранные варианты не помогают вести разговор. Они либо обрывают контакт, либо уводят в расплывчатые обещания.',
+            nvc: 'Нет конструктивной просьбы, нет совместного поиска решения и нет безопасной рамки для клиента.',
+            improved: 'Понимаю, что задача срочная. Этот блок не входил в текущий объем, поэтому давайте выберем: отдельная оценка сегодня или перераспределение приоритетов внутри текущего спринта.'
+          }
+        }
+      },
+      {
+        id: 3,
+        type: 'build_response',
+        skill: 'структура_nvc',
+        weakness: 'нет попытки понять потребность клиента',
+        title: 'Клиент пишет резко и обвиняет команду',
+        context: 'После релиза клиент пишет в чат, что команда “опять все сделала кое-как”. Нужно собрать ответ, который не спорит с эмоцией и ведет к прояснению.',
+        clientMessage: '«У вас снова все через одно место. Такое чувство, что никто нормально не проверяет результат перед сдачей.»',
+        question: 'Собери лучший ответ из смысловых блоков. Нажимай на блоки, чтобы добавить их в ответ. Правильный ответ состоит из 4 частей.',
+        subtitle: 'Твоя задача — выстроить логику NVC: факт → признание напряжения → потребность/намерение → следующий шаг.',
+        coachTip: 'Не нужно соглашаться с обвинением. Нужно признать напряжение, обозначить цель и перевести разговор к проверяемым фактам.',
+        pills: ['факт', 'признание напряжения', 'цель', 'следующий шаг'],
+        blocks: [
+          'Вижу, что после релиза у вас осталось ощущение, что результат не соответствует ожиданиям.',
+          'Понимаю, что в такой ситуации легко злиться, когда задача должна была уже работать стабильно.',
+          'Нам важно сейчас быстро отделить конкретные ошибки от общей оценки, чтобы вернуть контроль над ситуацией.',
+          'Предлагаю в течение 30 минут собрать список проблемных точек и подтвердить, что берем в работу в первую очередь.',
+          'Не стоит делать такие выводы до полного анализа.',
+          'Команда вообще-то все проверяла перед сдачей.',
+          'Если проблема критичная, создайте тикет.',
+          'Мы всегда работаем по стандартному процессу.'
+        ],
+        correctSequence: [0, 1, 2, 3],
+        minRequired: 4,
+        feedbackLevels: {
+          perfect: {
+            rating: 'good',
+            title: 'Сильная структура ответа',
+            text: 'Ты собрал ответ, который не спорит с клиентом, а переводит разговор из обвинений в совместное прояснение.',
+            nvc: 'В ответе есть наблюдение без оценки, признание напряжения, потребность в ясности и конкретный следующий шаг.',
+            improved: 'Вижу, что после релиза результат не соответствует ожиданиям. Понимаю, что это вызывает злость и недоверие. Нам важно быстро отделить конкретные ошибки от общей оценки и вернуть контроль над ситуацией. Предлагаю за 30 минут собрать список проблемных точек и подтвердить первый приоритет.'
+          },
+          partial: {
+            rating: 'partial',
+            title: 'Есть каркас, но не хватает связности',
+            text: 'Ты выбрал часть сильных блоков, но структура неполная или порядок сбивает логику ответа.',
+            nvc: 'Для NVC важно не только что сказано, но и как выстроена последовательность: сначала факт, потом признание напряжения, затем путь к решению.',
+            improved: 'Собирай ответ так, чтобы клиент сначала почувствовал: его услышали. И только потом — что есть понятный способ двигаться дальше.'
+          },
+          weak: {
+            rating: 'bad',
+            title: 'Ответ уводит в защиту',
+            text: 'В конструкции слишком много объяснений или защиты процесса, а клиенту в этот момент нужна ясность и опора.',
+            nvc: 'Неудачные блоки спорят, оправдываются или уходят в формальности вместо поиска решения.',
+            improved: 'Сильный ответ не защищает эго команды. Он быстро снижает накал и переводит разговор к проверяемым действиям.'
+          }
+        }
+      },
+      {
+        id: 4,
+        type: 'missing_element',
+        skill: 'элементы_nvc',
+        weakness: 'нет конкретной просьбы',
+        title: 'Клиент не принимает предложенное решение',
+        context: 'Клиенту уже предложили вариант, но он отвечает: “Это вообще не то, что нам нужно”. Нужно понять, какой элемент NVC выпадает из ответа менеджера.',
+        clientMessage: '«Это решение нам не подходит. Такое ощущение, что вы вообще не услышали, что нам важно.»',
+        question: 'Прочитай ответ менеджера и выбери, какого элемента NVC в нем не хватает сильнее всего.',
+        subtitle: 'Ответ менеджера: “Вижу, что решение вам не подходит. Хочу лучше понять, что для вас сейчас критично по результату.”',
+        coachTip: 'Даже хороший спокойный ответ может оставаться незавершенным, если после него неясно, что делать дальше.',
+        pills: ['наблюдение', 'потребность', 'следующий шаг'],
+        options: ['Наблюдение', 'Чувство / признание напряжения', 'Потребность / интерес клиента', 'Конкретная просьба или договоренность'],
+        correctIndex: 3,
+        scoreMap: { 0: 3, 1: 6, 2: 5, 3: 10 },
+        ratingMap: { 0: 'bad', 1: 'partial', 2: 'partial', 3: 'good' },
+        feedbackMap: {
+          0: {
+            title: 'Не совсем точно',
+            text: 'Наблюдение здесь как раз есть: менеджер фиксирует, что решение клиенту не подходит.',
+            nvc: 'Основной пробел — отсутствие шага, который переводит разговор в действие.',
+            improved: 'После прояснения важно добавить просьбу или договоренность: например, попросить клиента назвать 1–2 критерия или согласовать короткий созвон.'
+          },
+          1: {
+            title: 'Частично верно',
+            text: 'Признание напряжения действительно можно усилить, но это не главный пробел ответа.',
+            nvc: 'Ответ уже частично учитывает состояние клиента через фразу “хочу лучше понять”. Главная недоработка — нет следующего шага.',
+            improved: 'Лучше закончить так: “Назовите, пожалуйста, два критичных критерия, и на их основе я предложу обновленный вариант до конца дня.”'
+          },
+          2: {
+            title: 'Частично верно',
+            text: 'Попытка понять потребность клиента здесь уже есть. Менеджер спрашивает, что критично по результату.',
+            nvc: 'Не хватает ясной рамки действия: что клиенту сделать и что менеджер сделает после этого.',
+            improved: 'Сильнее будет звучать просьба: “Напишите, пожалуйста, 2 критичных требования, и я до 18:00 предложу обновленный вариант.”'
+          },
+          3: {
+            title: 'Верно',
+            text: 'Ответ спокоен и открыт, но зависает без движения. Клиенту важно понимать, какой следующий шаг вы предлагаете.',
+            nvc: 'Здесь есть наблюдение и попытка понять потребность клиента, но не хватает конкретной просьбы или договоренности.',
+            improved: 'Вижу, что решение вам не подходит. Хочу точнее понять, что для вас критично. Напишите, пожалуйста, два ключевых критерия, и до 18:00 я предложу обновленный вариант.'
+          }
+        }
+      },
+      {
+        id: 5,
+        type: 'single_choice',
+        skill: 'сложная_обратная_связь',
+        weakness: 'уход от разговора',
+        title: 'Нужно сообщить неприятную, но важную информацию',
+        context: 'Срок по задаче сдвигается на один день из-за найденной ошибки. Клиент ждет результат сегодня. Важно не исчезнуть и не написать сухое “не успеваем”.',
+        clientMessage: '«Правильно понимаю, что сегодня финального результата не будет? Мне нужно понять прямо сейчас, что у нас по срокам.»',
+        question: 'Как лучше ответить в этой ситуации?',
+        subtitle: 'Выбери один вариант.',
+        coachTip: 'Когда приходится сообщать неприятную новость, сильный ответ сочетает прозрачность, признание влияния на клиента и новый план.',
+        pills: ['прозрачность', 'признание влияния', 'новый план'],
+        options: [
+          'Да, сегодня не успеваем. Завтра отправим.',
+          'Мы нашли ошибку, из-за которой есть риск отдать вам нестабильный результат. Понимаю, что сдвиг влияет на ваши планы. Предлагаю так: сегодня до 17:00 отправлю короткий статус и подтвержденный новый срок, а финальный результат — завтра до 12:00.',
+          'Сроки съехали не по нашей вине, потому что проблема всплыла только на финальном этапе.',
+          'Сейчас рано говорить, когда именно все будет готово.'
+        ],
+        correctIndex: 1,
+        scoreMap: { 0: 3, 1: 10, 2: 1, 3: 0 },
+        ratingMap: { 0: 'partial', 1: 'good', 2: 'bad', 3: 'bad' },
+        feedbackMap: {
+          0: {
+            title: 'Частично удачно',
+            text: 'Ответ сообщает факт, но делает это слишком сухо. Клиент слышит проблему, но не чувствует, что менеджер помогает ему ориентироваться в ситуации.',
+            nvc: 'Есть факт, но нет признания влияния на клиента и нет полноценного плана.',
+            improved: 'Мы нашли ошибку и не хотим отдавать нестабильный результат. Понимаю, что это влияет на ваши планы. Сегодня до 17:00 отправлю подтвержденный новый срок, а финальную версию — завтра до 12:00.'
+          },
+          1: {
+            title: 'Хороший выбор',
+            text: 'Это сильный ответ для неприятной новости: он прозрачен, не прячется за формальности и дает клиенту опору в виде нового плана.',
+            nvc: 'Есть наблюдение, признание влияния на клиента и конкретная договоренность по следующим шагам.',
+            improved: 'Мы нашли ошибку и не хотим передавать вам нестабильный результат. Понимаю, что сдвиг влияет на ваши планы. Сегодня до 17:00 пришлю подтвержденный статус, финальную версию — завтра до 12:00.'
+          },
+          2: {
+            title: 'Неудачный выбор',
+            text: 'Фраза звучит как попытка снять с себя ответственность. Это усиливает напряжение и не помогает клиенту понять, что делать дальше.',
+            nvc: 'Нет признания влияния на клиента, есть защитный тон и отсутствует понятная договоренность.',
+            improved: 'Нам пришлось сдвинуть срок на день из-за найденной ошибки. Понимаю, что это влияет на ваши планы. До 17:00 отправлю новый подтвержденный график.'
+          },
+          3: {
+            title: 'Неудачный выбор',
+            text: 'Такой ответ усиливает тревогу. Он не дает ясности и оставляет клиента один на один с неопределенностью.',
+            nvc: 'Нет прозрачности, нет признания ситуации, нет следующего шага.',
+            improved: 'Срок сдвигается на один день из-за найденной ошибки. Сегодня до 17:00 пришлю подтвержденный новый план, а финальный результат — завтра до 12:00.'
+          }
+        }
+      }
+    ];
+
+    const state = {
+      step: 'intro',
+      currentCase: 0,
+      totalScore: 0,
+      maxScore: 50,
+      answers: [],
+      weaknessCounts: {},
+      skillCounts: {},
+      pairSelection: { bad: null, good: null },
+      builderSelection: []
+    };
+
+    const content = document.getElementById('content');
+
+    function resetState() {
+      state.step = 'intro';
+      state.currentCase = 0;
+      state.totalScore = 0;
+      state.answers = [];
+      state.weaknessCounts = {};
+      state.skillCounts = {};
+      state.pairSelection = { bad: null, good: null };
+      state.builderSelection = [];
+      render();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#039;');
+    }
+
+    function getProgressPercent() {
+      return (state.currentCase / cases.length) * 100;
+    }
+
+    function incrementWeakness(weakness, amount) {
+      state.weaknessCounts[weakness] = (state.weaknessCounts[weakness] || 0) + amount;
+    }
+
+    function incrementSkill(skill, amount) {
+      state.skillCounts[skill] = (state.skillCounts[skill] || 0) + amount;
+    }
+
+    function renderIntro() {
+      content.innerHTML = `
+        <section class="screen">
+          <div class="hero">
+            <div class="card">
+              <div class="eyebrow">Практика внутри урока</div>
+              <h1 class="hero-title">Тренажер: как отвечать клиенту конструктивно</h1>
+              <p class="hero-subtitle">
+                5 рабочих ситуаций, где важно не уйти от разговора, а помочь клиенту и найти решение.
+                После каждого шага ты получишь короткий разбор по логике ненасильственного общения.
+              </p>
+
+              <div class="hero-list">
+                <div class="hero-list-item">
+                  <div class="hero-list-icon">1</div>
+                  <div>
+                    <div class="hero-list-title">Не уходить от сложного разговора</div>
+                    <div class="hero-list-text">Тренажер помогает не прятаться за сухими ответами и не исчезать из диалога.</div>
+                  </div>
+                </div>
+                <div class="hero-list-item">
+                  <div class="hero-list-icon">2</div>
+                  <div>
+                    <div class="hero-list-title">Переводить напряжение в совместное решение</div>
+                    <div class="hero-list-text">Во всех кейсах акцент на конструктивной обратной связи, ясности и следующем шаге.</div>
+                  </div>
+                </div>
+                <div class="hero-list-item">
+                  <div class="hero-list-icon">3</div>
+                  <div>
+                    <div class="hero-list-title">Освоить базовую логику NVC</div>
+                    <div class="hero-list-text">Наблюдение, признание напряжения, понимание потребности и конкретная просьба.</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="actions">
+                <button class="primary-btn" id="startBtn">Начать</button>
+                <button class="ghost-btn" id="aboutBtn">Что оценивается</button>
+              </div>
+            </div>
+
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div class="stat-number">5</div>
+                <div class="stat-label">кейсов с разными механиками: выбор ответа, сбор фразы, поиск слабого места в ответе.</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-number">50</div>
+                <div class="stat-label">максимум баллов. В конце ты увидишь сильную сторону, зону роста и рекомендацию.</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-number">NVC</div>
+                <div class="stat-label">логика ответа: факт без оценки → признание напряжения → интерес/потребность → следующий шаг.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+
+      document.getElementById('startBtn').addEventListener('click', () => {
+        state.step = 'case';
+        render();
+      });
+
+      document.getElementById('aboutBtn').addEventListener('click', () => {
+        alert('Тренажер оценивает, насколько ответ удерживает контакт, признает ситуацию клиента и ведет разговор к понятному следующему шагу.');
+      });
+    }
+
+    function renderProgress() {
+      return `
+        <div class="progress-shell">
+          <div class="progress-meta">
+            <div class="progress-label">Кейс ${state.currentCase + 1} из ${cases.length}</div>
+            <div class="progress-score">Набрано: ${state.totalScore} / ${state.maxScore}</div>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width: ${getProgressPercent()}%"></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSingleChoice(caseData) {
+      return `
+        <div class="options-list">
+          ${caseData.options.map((option, idx) => `
+            <button class="option-btn" data-index="${idx}">
+              <span class="option-index">${String.fromCharCode(1040 + idx)}</span>
+              ${escapeHtml(option)}
+            </button>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderBadGoodPair(caseData) {
+      return `
+        <div class="pair-grid">
+          <div class="pair-card">
+            <div class="pair-card-title">Шаг 1</div>
+            <div class="question-title" style="font-size:16px; margin-bottom:6px;">${caseData.labels.badPrompt}</div>
+            <div class="options-list" id="badChoiceList">
+              ${caseData.options.map((option, idx) => `
+                <button class="choice-card" data-role="bad" data-index="${idx}">${escapeHtml(option)}</button>
+              `).join('')}
+            </div>
+          </div>
+          <div class="pair-card">
+            <div class="pair-card-title">Шаг 2</div>
+            <div class="question-title" style="font-size:16px; margin-bottom:6px;">${caseData.labels.goodPrompt}</div>
+            <div class="options-list" id="goodChoiceList">
+              ${caseData.options.map((option, idx) => `
+                <button class="choice-card" data-role="good" data-index="${idx}">${escapeHtml(option)}</button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderBuilder(caseData) {
+      return `
+        <div class="builder-row">
+          <div class="builder-caption">Собранный ответ</div>
+          <div class="selected-blocks" id="selectedBlocks">
+            <div class="empty-hint">Нажми на блоки ниже, чтобы собрать ответ из 4 частей.</div>
+          </div>
+        </div>
+        <div class="builder-row">
+          <div class="builder-caption">Доступные блоки</div>
+          <div class="blocks-pool" id="blocksPool">
+            ${caseData.blocks.map((block, idx) => `
+              <button class="block-btn" data-index="${idx}">${escapeHtml(block)}</button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMissingElement(caseData) {
+      return `
+        <div class="missing-list">
+          ${caseData.options.map((option, idx) => `
+            <button class="element-btn" data-index="${idx}">${escapeHtml(option)}</button>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderCase() {
+      const caseData = cases[state.currentCase];
+
+      let interactionHtml = '';
+      if (caseData.type === 'single_choice') interactionHtml = renderSingleChoice(caseData);
+      if (caseData.type === 'bad_good_pair') interactionHtml = renderBadGoodPair(caseData);
+      if (caseData.type === 'build_response') interactionHtml = renderBuilder(caseData);
+      if (caseData.type === 'missing_element') interactionHtml = renderMissingElement(caseData);
+
+      content.innerHTML = `
+        <section class="screen">
+          ${renderProgress()}
+          <div class="case-layout">
+            <div class="card">
+              <div class="case-header">
+                <div class="eyebrow">Практический кейс</div>
+                <h2 class="case-title">${escapeHtml(caseData.title)}</h2>
+                <p class="case-context">${escapeHtml(caseData.context)}</p>
+              </div>
+
+              <div class="client-message">
+                <div class="client-message-label">Сообщение клиента</div>
+                <div class="client-message-text">${escapeHtml(caseData.clientMessage)}</div>
+              </div>
+
+              <div class="question-title">${escapeHtml(caseData.question)}</div>
+              <div class="question-subtitle">${escapeHtml(caseData.subtitle)}</div>
+
+              <div id="interactionZone">${interactionHtml}</div>
+
+              <div class="case-actions">
+                <button class="primary-btn" id="checkBtn" disabled>Проверить</button>
+                <button class="secondary-btn" id="resetCaseBtn">Сбросить выбор</button>
+              </div>
+
+              <div id="feedbackContainer"></div>
+            </div>
+
+            <div class="side-panel">
+              <div class="coach-note">
+                <div class="coach-title">На что смотреть в ответе</div>
+                <div class="coach-text">${escapeHtml(caseData.coachTip)}</div>
+                <div class="pill-list">
+                  ${caseData.pills.map(pill => `<div class="pill">${escapeHtml(pill)}</div>`).join('')}
+                </div>
+              </div>
+              <div class="coach-note">
+                <div class="coach-title">Подсказка по модели NVC</div>
+                <div class="coach-text">Сильный ответ чаще всего строится так: назвать факт без оценки, показать, что напряжение клиента замечено, прояснить интерес и предложить следующий шаг.</div>
+                <div class="legend-list">
+                  <div class="legend-item"><span class="legend-dot"></span>Не спорь с эмоцией клиента</div>
+                  <div class="legend-item"><span class="legend-dot"></span>Не оправдывайся раньше времени</div>
+                  <div class="legend-item"><span class="legend-dot"></span>Заканчивай ответ ясной договоренностью</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+
+      bindCaseEvents(caseData);
+    }
+
+    function updateCheckButton(caseData) {
+      const checkBtn = document.getElementById('checkBtn');
+      let enabled = false;
+      if (caseData.type === 'single_choice' || caseData.type === 'missing_element') {
+        enabled = typeof state.answers[state.currentCase]?.selected === 'number';
+      }
+      if (caseData.type === 'bad_good_pair') {
+        enabled = state.pairSelection.bad !== null && state.pairSelection.good !== null;
+      }
+      if (caseData.type === 'build_response') {
+        enabled = state.builderSelection.length >= caseData.minRequired;
+      }
+      checkBtn.disabled = !enabled;
+    }
+
+    function renderSelectedBlocks(caseData) {
+      const container = document.getElementById('selectedBlocks');
+      if (!container) return;
+      if (!state.builderSelection.length) {
+        container.innerHTML = '<div class="empty-hint">Нажми на блоки ниже, чтобы собрать ответ из 4 частей.</div>';
+        return;
+      }
+      container.innerHTML = state.builderSelection.map((index) => `
+        <span class="selected-block-item">
+          ${escapeHtml(caseData.blocks[index])}
+          <button class="remove-block" data-remove="${index}" aria-label="Удалить блок">×</button>
+        </span>
+      `).join('');
+
+      container.querySelectorAll('.remove-block').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.remove);
+          state.builderSelection = state.builderSelection.filter(item => item !== idx);
+          const sourceBtn = document.querySelector(`.block-btn[data-index="${idx}"]`);
+          if (sourceBtn) sourceBtn.classList.remove('selected');
+          renderSelectedBlocks(caseData);
+          updateCheckButton(caseData);
+        });
+      });
+    }
+
+    function bindCaseEvents(caseData) {
+      const resetCaseBtn = document.getElementById('resetCaseBtn');
+      resetCaseBtn.addEventListener('click', () => {
+        state.answers[state.currentCase] = undefined;
+        state.pairSelection = { bad: null, good: null };
+        state.builderSelection = [];
+        renderCase();
+      });
+
+      if (caseData.type === 'single_choice' || caseData.type === 'missing_element') {
+        const selector = caseData.type === 'single_choice' ? '.option-btn' : '.element-btn';
+        document.querySelectorAll(selector).forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll(selector).forEach(item => item.classList.remove('selected'));
+            btn.classList.add('selected');
+            state.answers[state.currentCase] = { selected: Number(btn.dataset.index) };
+            updateCheckButton(caseData);
+          });
+        });
+      }
+
+      if (caseData.type === 'bad_good_pair') {
+        document.querySelectorAll('.choice-card').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const role = btn.dataset.role;
+            const index = Number(btn.dataset.index);
+            document.querySelectorAll(`.choice-card[data-role="${role}"]`).forEach(item => item.classList.remove('selected'));
+            btn.classList.add('selected');
+            state.pairSelection[role] = index;
+            updateCheckButton(caseData);
+          });
+        });
+      }
+
+      if (caseData.type === 'build_response') {
+        renderSelectedBlocks(caseData);
+        document.querySelectorAll('.block-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const index = Number(btn.dataset.index);
+            if (state.builderSelection.includes(index)) return;
+            if (state.builderSelection.length >= 4) return;
+            state.builderSelection.push(index);
+            btn.classList.add('selected');
+            renderSelectedBlocks(caseData);
+            updateCheckButton(caseData);
+          });
+        });
+      }
+
+      document.getElementById('checkBtn').addEventListener('click', () => {
+        evaluateCase(caseData);
+      });
+    }
+
+    function getFeedbackClass(rating) {
+      if (rating === 'good') return 'good';
+      if (rating === 'partial') return 'partial';
+      return 'bad';
+    }
+
+    function appendFeedback({ rating, title, text, nvc, improved, score }) {
+      const container = document.getElementById('feedbackContainer');
+      const isLast = state.currentCase === cases.length - 1;
+      container.innerHTML = `
+        <div class="feedback-card ${getFeedbackClass(rating)}">
+          <div class="feedback-status">${rating === 'good' ? 'Удачно' : rating === 'partial' ? 'Частично удачно' : 'Неудачно'} · +${score} балл${pluralize(score)}</div>
+          <div class="feedback-title">${escapeHtml(title)}</div>
+          <div class="feedback-text">${escapeHtml(text)}</div>
+
+          <div class="feedback-group">
+            <div class="feedback-label">Разбор по NVC</div>
+            <div class="feedback-nvc">${escapeHtml(nvc)}</div>
+          </div>
+
+          <div class="feedback-group">
+            <div class="feedback-label">Улучшенная формулировка</div>
+            <div class="feedback-improved">${escapeHtml(improved)}</div>
+          </div>
+
+          <div class="case-actions">
+            <button class="primary-btn" id="nextBtn">${isLast ? 'Завершить' : 'Дальше'}</button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('checkBtn').disabled = true;
+      document.getElementById('resetCaseBtn').disabled = true;
+      document.querySelectorAll('.option-btn, .choice-card, .block-btn, .element-btn, .remove-block').forEach(el => {
+        el.disabled = true;
+        el.style.pointerEvents = 'none';
+      });
+
+      document.getElementById('nextBtn').addEventListener('click', () => {
+        if (state.currentCase === cases.length - 1) {
+          state.step = 'result';
+        } else {
+          state.currentCase += 1;
+          state.pairSelection = { bad: null, good: null };
+          state.builderSelection = [];
+          state.step = 'case';
+        }
+        render();
+      });
+    }
+
+    function pluralize(score) {
+      if (score % 10 === 1 && score % 100 !== 11) return '';
+      if ([2, 3, 4].includes(score % 10) && ![12, 13, 14].includes(score % 100)) return 'а';
+      return 'ов';
+    }
+
+    function evaluateCase(caseData) {
+      let result;
+
+      if (caseData.type === 'single_choice' || caseData.type === 'missing_element') {
+        const selected = state.answers[state.currentCase].selected;
+        const score = caseData.scoreMap[selected];
+        const rating = caseData.ratingMap[selected];
+        const feedback = caseData.feedbackMap[selected];
+        result = { score, rating, ...feedback };
+      }
+
+      if (caseData.type === 'bad_good_pair') {
+        const badCorrect = state.pairSelection.bad === caseData.badIndex;
+        const goodCorrect = state.pairSelection.good === caseData.goodIndex;
+        let bucket = 'fail';
+        if (badCorrect && goodCorrect) bucket = 'perfect';
+        else if (badCorrect || goodCorrect) bucket = 'partial';
+        else if (state.pairSelection.bad === caseData.goodIndex || state.pairSelection.good === caseData.badIndex) bucket = 'weak';
+        else bucket = 'fail';
+
+        const feedback = caseData.feedbackText[bucket];
+        result = {
+          score: caseData.scoreMap[bucket],
+          rating: feedback.rating,
+          title: feedback.title,
+          text: feedback.text,
+          nvc: feedback.nvc,
+          improved: feedback.improved
+        };
+      }
+
+      if (caseData.type === 'build_response') {
+        const selected = state.builderSelection;
+        let goodCount = 0;
+        caseData.correctSequence.forEach((idx, position) => {
+          if (selected[position] === idx) goodCount += 1;
+        });
+
+        let level = 'weak';
+        let score = 2;
+        if (goodCount === 4) {
+          level = 'perfect';
+          score = 10;
+        } else if (goodCount >= 2) {
+          level = 'partial';
+          score = 6;
+        }
+
+        const feedback = caseData.feedbackLevels[level];
+        result = {
+          score,
+          rating: feedback.rating,
+          title: feedback.title,
+          text: feedback.text,
+          nvc: feedback.nvc,
+          improved: feedback.improved
+        };
+      }
+
+      state.totalScore += result.score;
+      incrementSkill(caseData.skill, result.score >= 8 ? 2 : result.score >= 5 ? 1 : 0);
+      incrementWeakness(caseData.weakness, result.score >= 8 ? 0 : result.score >= 5 ? 1 : 2);
+      state.answers[state.currentCase] = {
+        ...(state.answers[state.currentCase] || {}),
+        result
+      };
+
+      appendFeedback(result);
+    }
+
+    function getTopSkill() {
+      const entries = Object.entries(state.skillCounts);
+      if (!entries.length) return 'Вы удерживаете фокус на решении и не теряетесь в напряженной ситуации.';
+      const top = entries.sort((a, b) => b[1] - a[1])[0][0];
+      const skillMap = {
+        следующий_шаг: 'Вы хорошо предлагаете следующий шаг и помогаете клиенту понять, что будет дальше.',
+        тон_и_решение: 'Вы умеете сохранять контакт даже там, где нужно обозначить границу или ограничение.',
+        структура_nvc: 'Вы хорошо чувствуете структуру конструктивного ответа и не уходите в спор с эмоцией клиента.',
+        элементы_nvc: 'Вы умеете замечать, какого элемента не хватает ответу, и видеть, где разговор зависает без действия.',
+        сложная_обратная_связь: 'Вы неплохо справляетесь с неприятными новостями и умеете давать клиенту опору через новый план.'
+      };
+      return skillMap[top] || 'Вы стараетесь удерживать контакт с клиентом и двигать диалог к решению.';
+    }
+
+    function getWeaknessRecommendations() {
+      const entries = Object.entries(state.weaknessCounts).sort((a, b) => b[1] - a[1]);
+      const top = entries.slice(0, 3).map(item => item[0]);
+      const map = {
+        'нет конкретной договоренности': 'Добавляй в ответ срок, формат или конкретный следующий шаг. Без этого даже вежливый ответ остается незавершенным.',
+        'защитный тон': 'Когда хочется оправдаться или спорить, лучше назвать факт, признать важность задачи и предложить реалистичный формат решения.',
+        'нет попытки понять потребность клиента': 'Чаще проясняй, что для клиента сейчас критично: срок, стабильность, объем, прозрачность или влияние на его план.',
+        'нет конкретной просьбы': 'После признания ситуации переходи к действию: попроси критерии, согласуй короткий созвон или зафиксируй следующий шаг письменно.',
+        'уход от разговора': 'Не оставляй клиента в неопределенности. Даже неприятную новость лучше сообщить прямо, но вместе с новым планом и точкой следующего контакта.'
+      };
+      return top.length ? top.map(key => map[key]) : ['Продолжай тренироваться в том, чтобы заканчивать ответ конкретной договоренностью и ясным следующим шагом.'];
+    }
+
+    function getEncouragement(score) {
+      if (score >= 42) return 'Сильный результат. Ты уже неплохо удерживаешь контакт с клиентом и ведешь разговор к решению.';
+      if (score >= 30) return 'Хорошая база уже есть. Ты стараешься не обрывать разговор и ищешь конструктивный формат ответа.';
+      return 'Старт есть. Сейчас особенно важно потренировать спокойный тон, признание ситуации клиента и конкретный следующий шаг.';
+    }
+
+    function getSummary(score) {
+      if (score >= 42) return 'Ты уверенно различаешь ответы, которые снижают напряжение и помогают двигаться дальше без лишней обороны.';
+      if (score >= 30) return 'Ты уже видишь логику ненасильственного общения, но в части кейсов ответ еще теряет ясность, конкретику или спокойный тон.';
+      return 'Пока ответы часто колеблются между сухой формальностью и защитой. Хорошая новость в том, что это быстро улучшается через практику на типовых кейсах.';
+    }
+
+    function renderResult() {
+      const score = state.totalScore;
+      const recommendations = getWeaknessRecommendations();
+      const encouragement = getEncouragement(score);
+      const summary = getSummary(score);
+      const strength = getTopSkill();
+
+      content.innerHTML = `
+        <section class="screen">
+          <div class="result-layout">
+            <div class="card">
+              <div class="eyebrow">Итоговый разбор</div>
+              <h2 class="case-title">Тренажер пройден</h2>
+              <div class="result-score">
+                <div class="result-points">${score}</div>
+                <div class="result-total">из ${state.maxScore}</div>
+              </div>
+              <p class="result-summary">${escapeHtml(summary)}</p>
+
+              <div class="result-section">
+                <div class="result-section-title">Подбадривание</div>
+                <div class="result-section-text">${escapeHtml(encouragement)}</div>
+              </div>
+
+              <div class="result-section">
+                <div class="result-section-title">Сильная сторона</div>
+                <div class="result-section-text">${escapeHtml(strength)}</div>
+              </div>
+
+              <div class="result-section">
+                <div class="result-section-title">Рекомендация</div>
+                <div class="result-section-text">В реальном диалоге сначала называй факт без оценки, затем показывай, что понял напряжение клиента, и только после этого предлагай следующий шаг или просьбу.</div>
+              </div>
+
+              <div class="actions">
+                <button class="primary-btn" id="restartBtn">Пройти еще раз</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="eyebrow">Зоны роста</div>
+              <h3 class="question-title" style="font-size:24px; margin-bottom:8px;">На что обратить внимание дальше</h3>
+              <div class="result-tags">
+                ${recommendations.map((item, idx) => `
+                  <div class="result-tag">
+                    <div class="result-tag-num">${idx + 1}</div>
+                    <div class="result-tag-text">${escapeHtml(item)}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+
+      document.getElementById('restartBtn').addEventListener('click', resetState);
+    }
+
+    function render() {
+      if (state.step === 'intro') renderIntro();
+      if (state.step === 'case') renderCase();
+      if (state.step === 'result') renderResult();
+    }
+
+    render();
+  </script>
+</body>
+</html>
